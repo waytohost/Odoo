@@ -1,4 +1,6 @@
 # Configure Odoo on Ubuntu
+refer doc : https://www.cybrosys.com/blog/how-to-install-odoo-19-on-ubuntu-24-lts-server
+https://phoenixnap.com/kb/install-odoo-ubuntu
 
 ## 1. Update the system
 
