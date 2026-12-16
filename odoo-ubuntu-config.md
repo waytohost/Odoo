@@ -130,3 +130,10 @@ StandardOutput=journal+console
 [Install]
 WantedBy=multi-user.target
 ```
+
+## 10. Restart systemd service
+
+``` bash
+systemctl start odoo
+```
+
