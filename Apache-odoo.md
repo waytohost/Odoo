@@ -1,5 +1,7 @@
 # Apache Web Server Configuration for Odoo with SSL
 
+refer doc : https://gist.github.com/syci/076dbedc2c7190fd55b5b20442917c0a
+
 ## 1. Install Apache
 
 ```bash
