@@ -1,5 +1,9 @@
 # Install and Configure Nginx with Certbot on Ubuntu
 
+refer doc : https://deploymonkey.com/blog/odoo-ssl-letsencrypt
+
+refer doc : https://github.com/bithabib/nginx_setup_in_odoo
+
 ## 1. Update Ubuntu Packages
 
 ```bash
