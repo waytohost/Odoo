@@ -77,38 +77,53 @@ Add the following configuration:
     ServerAdmin webmaster@example.com
     ServerName panelwebhosting.com
 
+    # =====================================
     # SSL Configuration
+    # =====================================
+
     SSLEngine On
+
     SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
 
     SSLCertificateFile /etc/letsencrypt/live/panelwebhosting.com-0001/fullchain.pem
     SSLCertificateKeyFile /etc/letsencrypt/live/panelwebhosting.com-0001/privkey.pem
 
-    # Forward HTTPS Information
+    # =====================================
+    # Security Headers
+    # =====================================
+
     RequestHeader set X-Forwarded-Proto "https"
     RequestHeader set X-Forwarded-Port "443"
 
+    # =====================================
     # Canonical Domain Redirect
+    # =====================================
+
     RewriteEngine On
+
     RewriteCond %{HTTP_HOST} !^panelwebhosting\.com$ [NC]
     RewriteRule ^ https://panelwebhosting.com%{REQUEST_URI} [R=301,L]
 
+    # =====================================
     # Access Control
+    # =====================================
+
     <Location "/">
         Require all granted
     </Location>
 
-    # Restrict Database Manager
     <Location "/web/database/manager">
         Require ip 127.0.0.1 ::1
     </Location>
 
-    # Restrict Website Information
     <Location "/website/info">
         Require ip 127.0.0.1 ::1
     </Location>
 
+    # =====================================
     # Reverse Proxy Configuration
+    # =====================================
+
     ProxyRequests Off
     ProxyPreserveHost On
     ProxyTimeout 720
@@ -117,7 +132,7 @@ Add the following configuration:
     ProxyPass /websocket ws://127.0.0.1:8072/websocket
     ProxyPassReverse /websocket ws://127.0.0.1:8072/websocket
 
-    # Legacy Longpolling
+    # Odoo Longpolling (legacy configurations)
     ProxyPass /longpolling/ http://127.0.0.1:8072/longpolling/ retry=0
     ProxyPassReverse /longpolling/ http://127.0.0.1:8072/longpolling/
 
@@ -125,9 +140,13 @@ Add the following configuration:
     ProxyPass / http://127.0.0.1:8069/ retry=0
     ProxyPassReverse / http://127.0.0.1:8069/
 
+    # =====================================
     # Log Configuration
+    # =====================================
+
     ErrorLog /var/log/apache2/panelwebhosting.com-ssl.error.log
     LogLevel warn
+
     CustomLog /var/log/apache2/panelwebhosting.com-ssl.access.log combined
 
 </VirtualHost>
