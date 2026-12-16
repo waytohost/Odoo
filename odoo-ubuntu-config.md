@@ -9,10 +9,9 @@ refer doc : https://phoenixnap.com/kb/install-odoo-ubuntu
 apt update && sudo apt upgrade -y
 ```
 
-## 2. Install Nginx, Certbot, Python, Git, and dependencies
+## 2. Install  Python, Git, and dependencies
 
 ``` bash
-apt install nginx certbot python3-certbot-nginx -y
 sudo apt install -y python3-venv
 apt-get install -y python3-pip
 apt-get install -y git
