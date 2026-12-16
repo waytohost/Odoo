@@ -85,8 +85,8 @@ Add the following configuration:
 
     SSLProtocol all -SSLv2 -SSLv3 -TLSv1 -TLSv1.1
 
-    SSLCertificateFile /etc/letsencrypt/live/panelwebhosting.com-0001/fullchain.pem
-    SSLCertificateKeyFile /etc/letsencrypt/live/panelwebhosting.com-0001/privkey.pem
+    SSLCertificateFile /etc/letsencrypt/live/panelwebhosting.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/panelwebhosting.com/privkey.pem
 
     # =====================================
     # Security Headers
